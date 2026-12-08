@@ -1,0 +1,516 @@
+{
+  "blind_heuristic_audit": {
+    "base4b_qclean": {
+      "n_det": 17,
+      "n_fail": 66,
+      "det_mae_actual": 12.4694,
+      "det_mae_blind_tail_8.5": 9.0924,
+      "det_mae_blind_ratio_0.54": 6.2411,
+      "e2e_mae_actual": 22.3938,
+      "e2e_mae_blind_tail_8.5": 21.5239,
+      "e2e_mae_blind_ratio_0.54": 20.7895,
+      "corr_abs_time": 0.2046,
+      "corr_tail": 0.2518,
+      "corr_ratio": -0.1174
+    },
+    "base8b_qclean": {
+      "n_det": 21,
+      "n_fail": 66,
+      "det_mae_actual": 6.65,
+      "det_mae_blind_tail_8.5": 8.1595,
+      "det_mae_blind_ratio_0.54": 4.8585,
+      "e2e_mae_actual": 21.2723,
+      "e2e_mae_blind_tail_8.5": 21.7526,
+      "e2e_mae_blind_ratio_0.54": 20.7022,
+      "corr_abs_time": 0.7151,
+      "corr_tail": 0.753,
+      "corr_ratio": 0.32
+    },
+    "sft_bal_clean_qclean": {
+      "n_det": 37,
+      "n_fail": 66,
+      "det_mae_actual": 5.0119,
+      "det_mae_blind_tail_8.5": 9.2922,
+      "det_mae_blind_ratio_0.54": 5.631,
+      "e2e_mae_actual": 13.1715,
+      "e2e_mae_blind_tail_8.5": 15.5711,
+      "e2e_mae_blind_ratio_0.54": 13.5186,
+      "corr_abs_time": 0.8504,
+      "corr_tail": 0.8087,
+      "corr_ratio": 0.279
+    },
+    "grpo_clean_qclean_uniform": {
+      "n_det": 32,
+      "n_fail": 66,
+      "det_mae_actual": 5.5266,
+      "det_mae_blind_tail_8.5": 8.7997,
+      "det_mae_blind_ratio_0.54": 4.726,
+      "e2e_mae_actual": 15.8133,
+      "e2e_mae_blind_tail_8.5": 17.4003,
+      "e2e_mae_blind_ratio_0.54": 15.4252,
+      "corr_abs_time": 0.7789,
+      "corr_tail": 0.7677,
+      "corr_ratio": 0.0118
+    },
+    "grpo_clean_qclean_zoom": {
+      "n_det": 32,
+      "n_fail": 66,
+      "det_mae_actual": 5.4859,
+      "det_mae_blind_tail_8.5": 8.7997,
+      "det_mae_blind_ratio_0.54": 4.726,
+      "e2e_mae_actual": 15.7936,
+      "e2e_mae_blind_tail_8.5": 17.4003,
+      "e2e_mae_blind_ratio_0.54": 15.4252,
+      "corr_abs_time": 0.7763,
+      "corr_tail": 0.768,
+      "corr_ratio": -0.0672
+    }
+  },
+  "paired_bootstrap": {
+    "M6_dewm: GRPO_clean vs Base4B": {
+      "outcome_macro_f1": {
+        "a": 0.7648,
+        "b": 0.9833,
+        "delta": 0.2186,
+        "ci95": [
+          0.1653,
+          0.2789
+        ]
+      },
+      "e2e_boundary_mae_s": {
+        "a": 1.1625,
+        "b": 0.4042,
+        "delta": -0.7583,
+        "ci95": [
+          -1.0617,
+          -0.4625
+        ]
+      },
+      "within_0.25s": {
+        "a": 0.3889,
+        "b": 0.6556,
+        "delta": 0.2667,
+        "ci95": [
+          0.1299,
+          0.4066
+        ]
+      },
+      "within_0.50s": {
+        "a": 0.5889,
+        "b": 0.8,
+        "delta": 0.2111,
+        "ci95": [
+          0.1078,
+          0.3131
+        ]
+      },
+      "downstream_confusion_rate": {
+        "a": 0.3778,
+        "b": 0.1444,
+        "delta": -0.2333,
+        "ci95": [
+          -0.3333,
+          -0.1316
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.0914,
+        "b": 0.4969,
+        "delta": 0.4055,
+        "ci95": [
+          0.3298,
+          0.479
+        ]
+      },
+      "mean_reward": {
+        "a": 2.4692,
+        "b": 4.6304,
+        "delta": 2.1612,
+        "ci95": [
+          1.8445,
+          2.4794
+        ]
+      }
+    },
+    "M6_dewm: GRPO_clean vs Base8B": {
+      "outcome_macro_f1": {
+        "a": 0.9578,
+        "b": 0.9833,
+        "delta": 0.0255,
+        "ci95": [
+          -0.0049,
+          0.0541
+        ]
+      },
+      "e2e_boundary_mae_s": {
+        "a": 1.0694,
+        "b": 0.4042,
+        "delta": -0.6653,
+        "ci95": [
+          -0.9647,
+          -0.3719
+        ]
+      },
+      "within_0.25s": {
+        "a": 0.4,
+        "b": 0.6556,
+        "delta": 0.2556,
+        "ci95": [
+          0.1176,
+          0.3929
+        ]
+      },
+      "within_0.50s": {
+        "a": 0.6,
+        "b": 0.8,
+        "delta": 0.2,
+        "ci95": [
+          0.092,
+          0.3053
+        ]
+      },
+      "downstream_confusion_rate": {
+        "a": 0.3778,
+        "b": 0.1444,
+        "delta": -0.2333,
+        "ci95": [
+          -0.3375,
+          -0.125
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.0895,
+        "b": 0.4969,
+        "delta": 0.4074,
+        "ci95": [
+          0.3334,
+          0.4818
+        ]
+      },
+      "mean_reward": {
+        "a": 3.629,
+        "b": 4.6304,
+        "delta": 1.0014,
+        "ci95": [
+          0.8179,
+          1.1851
+        ]
+      }
+    },
+    "M6_dewm: GRPO_clean vs BalSFT_clean": {
+      "e2e_boundary_mae_s": {
+        "a": 0.4292,
+        "b": 0.4042,
+        "delta": -0.025,
+        "ci95": [
+          -0.147,
+          0.0971
+        ]
+      },
+      "within_0.50s": {
+        "a": 0.7667,
+        "b": 0.8,
+        "delta": 0.0333,
+        "ci95": [
+          -0.0225,
+          0.0909
+        ]
+      },
+      "downstream_confusion_rate": {
+        "a": 0.1667,
+        "b": 0.1444,
+        "delta": -0.0222,
+        "ci95": [
+          -0.0753,
+          0.0263
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.4445,
+        "b": 0.4969,
+        "delta": 0.0524,
+        "ci95": [
+          0.0038,
+          0.1037
+        ]
+      },
+      "mean_reward": {
+        "a": 4.5856,
+        "b": 4.6304,
+        "delta": 0.0448,
+        "ci95": [
+          -0.0252,
+          0.1169
+        ]
+      }
+    },
+    "Qualcomm_clean: BalSFT vs Base4B": {
+      "outcome_macro_f1": {
+        "a": 0.4549,
+        "b": 0.6082,
+        "delta": 0.1534,
+        "ci95": [
+          0.0347,
+          0.2719
+        ]
+      },
+      "e2e_boundary_mae_s": {
+        "a": 22.3938,
+        "b": 13.1715,
+        "delta": -9.2223,
+        "ci95": [
+          -13.5166,
+          -5.2447
+        ]
+      },
+      "within_3s": {
+        "a": 0.0455,
+        "b": 0.2727,
+        "delta": 0.2273,
+        "ci95": [
+          0.1186,
+          0.338
+        ]
+      },
+      "within_5s": {
+        "a": 0.1212,
+        "b": 0.3636,
+        "delta": 0.2424,
+        "ci95": [
+          0.0972,
+          0.3833
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.0349,
+        "b": 0.1136,
+        "delta": 0.0787,
+        "ci95": [
+          0.0223,
+          0.1428
+        ]
+      },
+      "entity_f1": {
+        "a": 0.5117,
+        "b": 0.7767,
+        "delta": 0.2651,
+        "ci95": [
+          0.1923,
+          0.3394
+        ]
+      },
+      "mean_reward": {
+        "a": 1.8355,
+        "b": 2.966,
+        "delta": 1.1305,
+        "ci95": [
+          0.6814,
+          1.5859
+        ]
+      }
+    },
+    "Qualcomm_clean: BalSFT vs Base8B": {
+      "outcome_macro_f1": {
+        "a": 0.46,
+        "b": 0.6082,
+        "delta": 0.1482,
+        "ci95": [
+          0.0305,
+          0.2673
+        ]
+      },
+      "e2e_boundary_mae_s": {
+        "a": 21.2723,
+        "b": 13.1715,
+        "delta": -8.1008,
+        "ci95": [
+          -12.7828,
+          -3.7579
+        ]
+      },
+      "within_3s": {
+        "a": 0.1061,
+        "b": 0.2727,
+        "delta": 0.1667,
+        "ci95": [
+          0.0448,
+          0.2941
+        ]
+      },
+      "within_5s": {
+        "a": 0.1818,
+        "b": 0.3636,
+        "delta": 0.1818,
+        "ci95": [
+          0.0469,
+          0.3158
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.0506,
+        "b": 0.1136,
+        "delta": 0.063,
+        "ci95": [
+          -0.0013,
+          0.1336
+        ]
+      },
+      "entity_f1": {
+        "a": 0.4712,
+        "b": 0.7767,
+        "delta": 0.3055,
+        "ci95": [
+          0.2363,
+          0.3777
+        ]
+      },
+      "mean_reward": {
+        "a": 1.8018,
+        "b": 2.966,
+        "delta": 1.1642,
+        "ci95": [
+          0.7176,
+          1.6029
+        ]
+      }
+    },
+    "Qualcomm_clean: GRPO_zoom vs Base4B": {
+      "outcome_macro_f1": {
+        "a": 0.4549,
+        "b": 0.5908,
+        "delta": 0.1359,
+        "ci95": [
+          0.0149,
+          0.2586
+        ]
+      },
+      "e2e_boundary_mae_s": {
+        "a": 22.3938,
+        "b": 15.7936,
+        "delta": -6.6002,
+        "ci95": [
+          -11.0534,
+          -2.3186
+        ]
+      },
+      "within_3s": {
+        "a": 0.0455,
+        "b": 0.2424,
+        "delta": 0.197,
+        "ci95": [
+          0.0959,
+          0.3043
+        ]
+      },
+      "within_5s": {
+        "a": 0.1212,
+        "b": 0.3182,
+        "delta": 0.197,
+        "ci95": [
+          0.0571,
+          0.338
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.0349,
+        "b": 0.0914,
+        "delta": 0.0565,
+        "ci95": [
+          0.0058,
+          0.111
+        ]
+      },
+      "entity_f1": {
+        "a": 0.5117,
+        "b": 0.7496,
+        "delta": 0.2379,
+        "ci95": [
+          0.1647,
+          0.3125
+        ]
+      },
+      "mean_reward": {
+        "a": 1.8355,
+        "b": 2.9153,
+        "delta": 1.0798,
+        "ci95": [
+          0.6324,
+          1.5248
+        ]
+      }
+    },
+    "Qualcomm_clean: GRPO_zoom vs Base8B": {
+      "outcome_macro_f1": {
+        "a": 0.46,
+        "b": 0.5908,
+        "delta": 0.1308,
+        "ci95": [
+          0.013,
+          0.252
+        ]
+      },
+      "e2e_boundary_mae_s": {
+        "a": 21.2723,
+        "b": 15.7936,
+        "delta": -5.4786,
+        "ci95": [
+          -10.7019,
+          -0.4386
+        ]
+      },
+      "within_3s": {
+        "a": 0.1061,
+        "b": 0.2424,
+        "delta": 0.1364,
+        "ci95": [
+          0.0149,
+          0.2623
+        ]
+      },
+      "within_5s": {
+        "a": 0.1818,
+        "b": 0.3182,
+        "delta": 0.1364,
+        "ci95": [
+          0.0,
+          0.2667
+        ]
+      },
+      "mean_tiou": {
+        "a": 0.0506,
+        "b": 0.0914,
+        "delta": 0.0408,
+        "ci95": [
+          -0.0188,
+          0.105
+        ]
+      },
+      "entity_f1": {
+        "a": 0.4712,
+        "b": 0.7496,
+        "delta": 0.2783,
+        "ci95": [
+          0.2119,
+          0.3483
+        ]
+      },
+      "mean_reward": {
+        "a": 1.8018,
+        "b": 2.9153,
+        "delta": 1.1135,
+        "ci95": [
+          0.6688,
+          1.5759
+        ]
+      }
+    }
+  },
+  "grpo_telemetry": {
+    "steps": 60,
+    "rollouts": 1920,
+    "first10_r": 4.2272,
+    "last10_r": 4.1082,
+    "mean_nz_adv": 0.6042,
+    "mean_kl": 0.00049
+  }
+}

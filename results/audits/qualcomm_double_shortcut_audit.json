@@ -1,0 +1,113 @@
+{
+  "all": {
+    "total": 505,
+    "n_failure": 268,
+    "n_success": 237,
+    "succ_median_dur_s": 28.14,
+    "fail_median_dur_s": 23.0,
+    "duration_only_auroc": 0.4433,
+    "tail_range_s": [
+      1.28,
+      58.26
+    ],
+    "ratio_range": [
+      0.068,
+      0.913
+    ],
+    "oracle_blind_tail": {
+      "c_s": 10.0,
+      "mae_s": 7.6613,
+      "within_3s": 0.306,
+      "within_5s": 0.4888
+    },
+    "oracle_blind_ratio": {
+      "alpha": 0.54,
+      "mae_s": 5.2338,
+      "within_3s": 0.4179,
+      "within_5s": 0.6493
+    },
+    "oracle_blind_const": {
+      "c_s": 11.0,
+      "mae_s": 8.2413
+    }
+  },
+  "test": {
+    "total": 115,
+    "n_failure": 66,
+    "n_success": 49,
+    "succ_median_dur_s": 20.0,
+    "fail_median_dur_s": 20.67,
+    "duration_only_auroc": 0.4694,
+    "tail_range_s": [
+      1.28,
+      54.85
+    ],
+    "ratio_range": [
+      0.101,
+      0.913
+    ],
+    "oracle_blind_tail": {
+      "c_s": 8.5,
+      "mae_s": 8.452,
+      "within_3s": 0.303,
+      "within_5s": 0.5
+    },
+    "oracle_blind_ratio": {
+      "alpha": 0.54,
+      "mae_s": 5.2086,
+      "within_3s": 0.5152,
+      "within_5s": 0.6667
+    },
+    "oracle_blind_const": {
+      "c_s": 9.5,
+      "mae_s": 8.1621
+    }
+  },
+  "video_splits": {
+    "train": [
+      "GX010021",
+      "GX010029",
+      "GX010030",
+      "GX010032",
+      "GX010033",
+      "GX010036",
+      "GX010037",
+      "GX010041",
+      "GX010043",
+      "GX010046",
+      "GX010047",
+      "GX010053",
+      "GX010054",
+      "GX010057",
+      "GX010058",
+      "GX010059",
+      "GX010060",
+      "GX010063",
+      "GX010064",
+      "GX010070",
+      "GX010072",
+      "GX010074",
+      "GX010075",
+      "GX010078",
+      "GX010079",
+      "GX010081"
+    ],
+    "dev": [
+      "GX010049",
+      "GX010050",
+      "GX010076",
+      "GX010077"
+    ],
+    "test": [
+      "GX010023",
+      "GX010040",
+      "GX010044",
+      "GX010048",
+      "GX010062",
+      "GX010065",
+      "GX010066",
+      "GX010068",
+      "GX010073"
+    ]
+  }
+}

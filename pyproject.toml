@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracevlm"
+version = "1.0.0"
+description = "Evidence-grounded first-failure localization in procedural videos via domain-randomized CoT SFT and Multimodal GRPO (RLVR)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.5",
+  "transformers>=4.57",
+  "peft>=0.17",
+  "pillow>=10.0",
+  "opencv-python-headless>=4.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>TraceVLM — First-Failure Video Timeline Analyzer</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 1100px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+h1 { margin-bottom: 4px; } .sub { color: #94a3b8; margin-bottom: 20px; }
+.card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+input, button { padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; }
+input { width: 42%; margin-right: 8px; } button { background: #3b82f6; border: none; cursor: pointer; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.frame { border: 2px solid #334155; border-radius: 8px; overflow: hidden; text-align: center; font-size: 12px; }
+.frame.hit { border-color: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,.5); }
+.frame img { width: 100%; display: block; }
+pre { background: #020617; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.fail { background: #dc2626; } .ok { background: #16a34a; }
+</style>
+</head>
+<body>
+<h1>TraceVLM</h1>
+<div class="sub">Evidence-Grounded First-Failure Localization &amp; RLVR Timeline Viewer</div>
+<div class="card">
+  <input id="vp" placeholder="Server video path (.mp4)" />
+  <input id="inst" placeholder="Procedural instruction..." />
+  <button onclick="run()">Analyze Video</button>
+</div>
+<div id="out"></div>
+<script>
+async function run() {
+  const out = document.getElementById("out");
+  out.innerHTML = "<div class='card'>Running Qwen3-VL TraceVLM inference...</div>";
+  const r = await fetch("/api/analyze", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({video_path: document.getElementById("vp").value, instruction: document.getElementById("inst").value})
+  });
+  const d = await r.json();
+  const p = d.parsed || {};
+  const cls = p.outcome === "failure" ? "fail" : "ok";
+  const ev = p.evidence_interval || [-1, -1];
+  let framesHtml = d.frames_b64.map((src, i) => {
+    const t = d.timestamps[i];
+    const hit = (p.outcome === "failure" && t >= ev[0] - 0.5 && t <= ev[1] + 0.5) ? "hit" : "";
+    return `<div class="frame ${hit}"><img src="${src}"/><div>t=${t}s</div></div>`;
+  }).join("");
+  out.innerHTML = `<div class="card"><span class="badge ${cls}">${(p.outcome||"unknown").toUpperCase()}</span>
+    &nbsp; First Failure: <b>${p.first_failure_time ?? "null"}s</b> &nbsp;|&nbsp; Taxonomy: <b>${p.taxonomy||"-"}</b>
+    &nbsp;|&nbsp; Entities: <b>${(p.involved_entities||[]).join(", ")}</b>
+    <p>${p.explanation||""}</p><div class="grid">${framesHtml}</div><h4>Raw Model Trace</h4><pre>${d.raw_output}</pre></div>`;
+}
+</script>
+</body></html>
